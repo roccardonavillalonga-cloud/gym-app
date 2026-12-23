@@ -1,22 +1,152 @@
-:root{--fondo:#0b0f0c;--tarjeta:#151c17;--borde:#26332a;--texto:#eef5ef;--suave:#9db3a3;--verde:#2fbf71;--verde-osc:#123d25;--rojo:#e05a4e}
-*{box-sizing:border-box}body{margin:0;background:var(--fondo);color:var(--texto);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding:16px 14px 96px;max-width:760px;margin-inline:auto}
-header{display:flex;justify-content:space-between;align-items:start;gap:12px}h1{margin:0;font-size:1.7rem}h2{margin:26px 0 12px;font-size:1.25rem}h3{margin:0 0 4px;font-size:1.1rem}
-#fecha{color:var(--suave);margin:4px 0}.pill{background:var(--verde-osc);color:#b9f4d2;border-radius:999px;padding:8px 12px;font-weight:700;white-space:nowrap}
-.tab{display:none}.tab.activa{display:block}.nota{color:var(--suave);line-height:1.45}.lista li{margin:6px 0}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button,.primario,button,.boton-archivo{background:var(--tarjeta);color:var(--texto);border:1px solid var(--borde);border-radius:14px;padding:13px 16px;font-size:1rem;font-weight:650;cursor:pointer;text-align:center}
-.chips button.activo{background:var(--verde);color:#04150a;border-color:var(--verde)}.primario{background:var(--verde);color:#04150a;border-color:var(--verde)}.peligro{color:#ffb3ab}.grande{width:100%;padding:16px;font-size:1.08rem}
-.tarjeta,.ejercicio,.sesion{background:var(--tarjeta);border:1px solid var(--borde);border-radius:18px;padding:16px;margin:12px 0}
-.anterior{color:var(--suave);font-size:.95rem;margin:4px 0 12px}.anterior b{color:#b9f4d2}
-.serie{display:grid;grid-template-columns:38px 1fr 1fr 44px;gap:8px;align-items:center;margin:8px 0}.serie .num{font-weight:800;color:var(--suave);text-align:center}
-.serie label{font-size:.78rem;color:var(--suave);display:block}.serie input,select,#form-recordatorio input{width:100%;background:#0e140f;color:var(--texto);border:1px solid var(--borde);border-radius:12px;padding:14px 10px;font-size:1.25rem;font-weight:750;text-align:center}
-select,#form-recordatorio input{text-align:left;font-size:1rem}.quitar{padding:12px 0;color:#ffb3ab}.anadir{width:100%;margin-top:8px;color:#b9f4d2}
-.acciones{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:18px}.acciones.vertical{grid-template-columns:1fr}
-nav{position:fixed;left:0;right:0;bottom:0;background:rgba(11,15,12,.96);border-top:1px solid var(--borde);display:grid;grid-template-columns:repeat(4,1fr);padding:8px max(8px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom))}
-nav button{border:0;background:transparent;color:var(--suave);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:1.25rem;padding:8px 2px}nav button span{font-size:.8rem}nav button.activo{color:var(--verde)}
-.recordatorio{display:flex;gap:10px;align-items:center;background:var(--verde-osc);border:1px solid #1f6b40;border-radius:14px;padding:13px 14px;margin:10px 0;font-weight:700}.recordatorio.hecho{opacity:.55;text-decoration:line-through}.recordatorio button{margin-left:auto;padding:9px 12px}
-#form-recordatorio{display:grid;grid-template-columns:1fr auto;gap:8px}.fila{display:flex;justify-content:space-between;gap:12px;align-items:center}
-.semana{display:grid;grid-template-columns:86px 1fr 54px;gap:10px;align-items:center;margin:10px 0}.barra{height:18px;background:#0e140f;border:1px solid var(--borde);border-radius:999px;overflow:hidden}.barra i{display:block;height:100%;background:var(--verde)}
-canvas{width:100%;height:auto;background:var(--tarjeta);border:1px solid var(--borde);border-radius:18px}
-details summary{cursor:pointer;font-weight:750}.sesion ul{color:var(--suave);line-height:1.55}.vacio{color:var(--suave);background:var(--tarjeta);border:1px dashed var(--borde);border-radius:16px;padding:18px}
-#aviso{position:fixed;left:50%;bottom:92px;transform:translate(-50%,20px);background:#eafff1;color:#062b16;font-weight:800;border-radius:999px;padding:12px 18px;opacity:0;pointer-events:none;transition:.25s;z-index:5}#aviso.visible{opacity:1;transform:translate(-50%,0)}
-@media(max-width:420px){.serie{grid-template-columns:30px 1fr 1fr 40px}.serie input{font-size:1.15rem;padding:13px 4px}}
+/* Gym de Roc — v2. Oscuro agradable para el gym, móvil primero, botones grandes. */
+:root{
+  --fondo:#0a0e0b; --tarjeta:#141b16; --tarjeta-2:#10160f;
+  --borde:#26332a; --texto:#eef5ef; --suave:#9db3a3;
+  --verde:#2fbf71; --verde-osc:#123d25; --verde-claro:#b9f4d2;
+  --rojo:#e05a4e; --ambar:#e8b44a; --radio:18px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:radial-gradient(120% 60% at 50% -10%, #12241a 0%, var(--fondo) 55%);
+  color:var(--texto); font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  padding:18px 14px 110px; max-width:760px; margin-inline:auto;
+  -webkit-tap-highlight-color:transparent;
+}
+header{display:flex;justify-content:space-between;align-items:start;gap:12px}
+h1{margin:0;font-size:1.75rem;letter-spacing:-.02em}
+h2{margin:28px 0 12px;font-size:1.3rem;letter-spacing:-.01em}
+h3{margin:0;font-size:1.12rem}
+#fecha{color:var(--suave);margin:4px 0;text-transform:capitalize}
+.pill{background:var(--verde-osc);color:var(--verde-claro);border:1px solid #1f6b40;
+  border-radius:999px;padding:8px 14px;font-weight:700;white-space:nowrap}
+.tab{display:none;animation:entra .22s ease}
+.tab.activa{display:block}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.tab{animation:none}}
+.nota{color:var(--suave);line-height:1.5}
+.lista li{margin:6px 0}
+code{background:var(--tarjeta);padding:1px 6px;border-radius:6px}
+
+/* Botones y chips */
+button,.boton-archivo{
+  background:var(--tarjeta);color:var(--texto);border:1px solid var(--borde);
+  border-radius:14px;padding:13px 16px;font-size:1rem;font-weight:650;
+  cursor:pointer;text-align:center;font-family:inherit;
+}
+button:active{transform:scale(.98)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{flex:1 1 auto;min-height:52px}
+.chips button.activo{background:var(--verde);color:#04150a;border-color:var(--verde)}
+.primario{background:var(--verde);color:#04150a;border-color:var(--verde)}
+.peligro{color:#ffb3ab}
+.grande{width:100%;padding:17px;font-size:1.1rem;border-radius:16px}
+.acciones{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:18px}
+.acciones.vertical{grid-template-columns:1fr}
+
+/* Tarjetas y ejercicios */
+.tarjeta,.ejercicio,.sesion{
+  background:linear-gradient(180deg,var(--tarjeta),var(--tarjeta-2));
+  border:1px solid var(--borde);border-radius:var(--radio);padding:16px;margin:12px 0;
+}
+.ej-cabecera{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ej-progreso{background:var(--verde-osc);color:var(--verde-claro);border-radius:999px;
+  padding:3px 11px;font-weight:800;font-size:.9rem;white-space:nowrap}
+.ej-progreso.completo{background:var(--verde);color:#04150a}
+.ej-nota{color:var(--ambar);margin:4px 0 0;font-size:.95rem}
+.anterior{color:var(--suave);font-size:.95rem;margin:8px 0 12px;line-height:1.45}
+.anterior b{color:var(--verde-claro)}
+.copiar{padding:5px 12px;font-size:.88rem;border-radius:999px;margin-left:6px;color:var(--verde-claro)}
+
+/* Series: steppers grandes para dedos entre series */
+.serie{display:grid;grid-template-columns:30px 1fr 1fr 42px;gap:8px;align-items:end;margin:10px 0;
+  padding:8px;border-radius:14px;border:1px solid transparent}
+.serie.hecha{border-color:#1f6b40;background:rgba(47,191,113,.07)}
+.serie .num{font-weight:800;color:var(--suave);text-align:center;padding-bottom:16px}
+.campo label{font-size:.78rem;color:var(--suave);display:block;margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+.stepper{display:grid;grid-template-columns:44px 1fr 44px;gap:4px}
+.stepper button{padding:0;font-size:1.35rem;font-weight:800;border-radius:12px;min-height:54px;color:var(--verde-claro)}
+.serie input,select,#form-recordatorio input{
+  width:100%;background:#0c120d;color:var(--texto);border:1px solid var(--borde);
+  border-radius:12px;padding:12px 4px;font-size:1.3rem;font-weight:800;text-align:center;font-family:inherit;
+}
+.serie input:focus{outline:2px solid var(--verde);outline-offset:1px}
+select,#form-recordatorio input{text-align:left;font-size:1rem;padding:14px}
+.quitar{padding:0;min-height:54px;color:#ffb3ab}
+.anadir{width:100%;margin-top:6px;color:var(--verde-claro);min-height:50px}
+
+/* Apartado provisional En casa */
+.banner-provisional{
+  background:linear-gradient(135deg,#2a2110,#171208);border:1px dashed var(--ambar);
+  border-radius:var(--radio);padding:16px;margin-top:6px;
+}
+.banner-provisional strong{font-size:1.08rem}
+.banner-provisional p{color:#e8d9b0;margin:6px 0 0;line-height:1.5}
+.guia h3{margin:16px 0 6px}
+.guia h3:first-child{margin-top:0}
+.guia p,.guia li{color:var(--suave);line-height:1.55}
+.guia ul{margin:6px 0;padding-left:20px}
+
+/* Recordatorios */
+.recordatorio{display:flex;gap:10px;align-items:center;background:var(--verde-osc);
+  border:1px solid #1f6b40;border-radius:14px;padding:13px 14px;margin:10px 0;font-weight:700}
+.recordatorio.hecho{opacity:.55;text-decoration:line-through}
+.recordatorio button{margin-left:auto;padding:10px 14px;min-height:46px}
+#form-recordatorio{display:grid;grid-template-columns:1fr auto;gap:8px}
+
+/* Progreso e historial */
+.fila{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:6px 0}
+.semana{display:grid;grid-template-columns:92px 1fr 54px;gap:10px;align-items:center;margin:12px 0}
+.barra{height:20px;background:#0c120d;border:1px solid var(--borde);border-radius:999px;overflow:hidden}
+.barra i{display:block;height:100%;background:linear-gradient(90deg,#1f6b40,var(--verde));transition:width .4s ease}
+canvas{width:100%;height:auto;background:var(--tarjeta);border:1px solid var(--borde);border-radius:var(--radio)}
+details summary{cursor:pointer;font-weight:750;display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:44px}
+.sesion ul{color:var(--suave);line-height:1.6;padding-left:20px}
+.sesion.casa{border-style:dashed}
+.badge{font-size:.75rem;font-weight:800;border-radius:999px;padding:3px 10px;text-transform:uppercase;letter-spacing:.05em}
+.badge-gym{background:var(--verde-osc);color:var(--verde-claro)}
+.badge-casa{background:#2a2110;color:var(--ambar)}
+.vacio{color:var(--suave);background:var(--tarjeta);border:1px dashed var(--borde);
+  border-radius:16px;padding:26px 18px;text-align:center;line-height:1.6}
+.vacio-interno{color:var(--suave);text-align:center;line-height:1.6;margin:8px 0}
+
+/* Temporizador de descanso */
+#btn-temporizador{
+  position:fixed;right:14px;bottom:104px;z-index:6;width:58px;height:58px;border-radius:50%;
+  font-size:1.5rem;background:var(--verde-osc);border-color:#1f6b40;padding:0;
+  box-shadow:0 8px 24px rgba(0,0,0,.45);
+}
+#temporizador{
+  position:fixed;right:14px;bottom:172px;z-index:6;background:var(--tarjeta);
+  border:1px solid #1f6b40;border-radius:18px;padding:14px;text-align:center;
+  box-shadow:0 12px 32px rgba(0,0,0,.5);
+}
+#temp-cuenta{font-size:2.4rem;font-weight:850;font-variant-numeric:tabular-nums;color:var(--verde-claro)}
+#temporizador.fin #temp-cuenta{color:var(--ambar)}
+.temp-botones{display:flex;gap:6px;margin-top:8px}
+.temp-botones button{padding:10px 12px;min-height:46px}
+
+/* Navegación inferior */
+nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:5;
+  background:rgba(10,14,11,.97);border-top:1px solid var(--borde);
+  display:grid;grid-template-columns:repeat(5,1fr);
+  padding:8px max(8px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom));
+}
+nav button{border:0;background:transparent;color:var(--suave);display:flex;flex-direction:column;
+  align-items:center;gap:2px;font-size:1.3rem;padding:8px 2px;min-height:58px}
+nav button span{font-size:.78rem;font-weight:650}
+nav button.activo{color:var(--verde)}
+
+#aviso{
+  position:fixed;left:50%;bottom:176px;transform:translate(-50%,20px);z-index:7;
+  background:#eafff1;color:#062b16;font-weight:800;border-radius:999px;
+  padding:12px 18px;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center;
+}
+#aviso.visible{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:420px){
+  .serie{grid-template-columns:24px 1fr 1fr 38px;gap:6px;padding:6px}
+  .stepper{grid-template-columns:38px 1fr 38px}
+  .serie input{font-size:1.18rem}
+  h1{font-size:1.5rem}
+}

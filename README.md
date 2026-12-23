@@ -5,13 +5,18 @@ progreso y recordatorios) y, más adelante, un agente con IA que me asiste
 leyendo mis datos. Sin frameworks: HTML, CSS y JavaScript a pelo, para
 entenderlo y tocarlo yo.
 
-## Qué hace hoy (v1)
+## Qué hace hoy (v2)
 
 - Mi rutina real cargada: Lun Push, Mar Pull, Mié Pierna, Jue descanso,
   Vie Torso, Sáb Hombro + Brazo + Pierna ligera, Dom descanso.
   Crunches en máquina cada 2 sesiones.
-- Registrar entrenando desde el móvil: kilos y reps por serie, con lo que
-  hice la sesión anterior delante. Se guarda solo mientras escribo.
+- Registrar entrenando desde el móvil: kilos y reps por serie con botones
+  +/− grandes, lo que hice la sesión anterior delante (con botón para
+  copiarlo) y temporizador de descanso. Se guarda solo mientras escribo.
+- **Apartado provisional «En casa»** (Navidad–10 de enero, sin pierna):
+  hasta el 31 sin material y del 1 al 10 con pesas y dominadas, con la
+  guía en corto. Las sesiones de casa se registran y van al historial,
+  pero no cuentan en el progreso ni en la constancia del gym.
 - Historial de sesiones y progreso por ejercicio (mejor serie, mejor peso
   y volumen por sesión) y constancia semanal.
 - Recordatorios simples al abrir la app (creatina, pesarme…).

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b0f0c">
+<meta name="theme-color" content="#0a0e0b">
 <title>Gym de Roc</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -11,39 +11,79 @@
 </head>
 <body>
 <header>
-  <div><h1>🏋️ Gym de Roc</h1><p id="fecha"></p></div>
+  <div>
+    <h1>🏋️ Gym de Roc</h1>
+    <p id="fecha"></p>
+  </div>
   <div id="racha" class="pill"></div>
 </header>
 
 <main>
+  <!-- ============ HOY (gym) ============ -->
   <section id="tab-hoy" class="tab activa">
     <div id="recordatorios-hoy"></div>
     <h2>¿Qué toca hoy?</h2>
     <div id="selector-rutina" class="chips"></div>
     <p id="nota-dia" class="nota"></p>
     <div id="ejercicios"></div>
-    <div id="acciones-sesion" class="acciones">
+    <div class="acciones">
       <button id="btn-terminar" class="primario grande">✅ Terminar sesión</button>
       <button id="btn-descartar" class="peligro">Descartar</button>
     </div>
     <p class="nota">Se guarda solo mientras escribes. Sin cuenta, sin nube: tus datos viven en este navegador y puedes exportarlos en «Más».</p>
   </section>
 
+  <!-- ============ EN CASA (provisional, Navidad–enero) ============ -->
+  <section id="tab-casa" class="tab">
+    <div class="banner-provisional">
+      <strong>🏠 Apartado provisional</strong>
+      <p>Mantenimiento en casa hasta el 10 de enero. Sin pierna, sin agobios: moverte, meter core y llegar a enero sin oxidarte. Al volver al gym, esto se quita.</p>
+    </div>
+
+    <h2>Elige tu sesión de casa</h2>
+    <div id="selector-casa" class="chips"></div>
+    <p id="nota-casa" class="nota"></p>
+    <div id="ejercicios-casa"></div>
+    <div class="acciones">
+      <button id="btn-terminar-casa" class="primario grande">✅ Terminar sesión de casa</button>
+      <button id="btn-descartar-casa" class="peligro">Descartar</button>
+    </div>
+
+    <h2>La guía, en corto</h2>
+    <div class="tarjeta guia">
+      <h3>Hasta el 31 de diciembre · sin material</h3>
+      <p>3-4 días, 25-35 min: flexiones, pike push-ups, remo en mesa o con mochila, puente de glúteo a una pierna y core.</p>
+      <h3>Del 1 al 10 de enero · pesas y dominadas</h3>
+      <p>4 días alternos, sin banco: dominadas, flexiones lastradas o pies en alto, militar de pie, remo en silla, brazo y core.</p>
+      <h3>Reglas simples</h3>
+      <ul>
+        <li>Técnica limpia antes que reps sucias.</li>
+        <li>Descansos de 60-90 segundos (usa el temporizador ⏱️).</li>
+        <li>Si un día estás reventado de estudiar: paseo y a dormir. No pasa nada por saltárselo.</li>
+        <li>Dormir y meter proteína en cada comida vale más que cualquier sesión de estas.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ PROGRESO ============ -->
   <section id="tab-progreso" class="tab">
-    <h2>Constancia (últimas 4 semanas)</h2>
+    <h2>Constancia en el gym (últimas 4 semanas)</h2>
     <div id="constancia"></div>
+    <p class="nota">Las sesiones de casa no cuentan aquí: esto es solo gym, para comparar semanas de verdad.</p>
     <h2>Progreso por ejercicio</h2>
-    <select id="sel-ejercicio"></select>
+    <select id="sel-ejercicio" aria-label="Ejercicio"></select>
     <div id="resumen-ejercicio" class="tarjeta"></div>
-    <canvas id="grafica" width="640" height="300" aria-label="Gráfica de progreso"></canvas>
+    <canvas id="grafica" width="680" height="320" aria-label="Gráfica de progreso"></canvas>
     <p class="nota">Línea verde: mejor peso de la sesión. Barras: volumen total (kg × reps).</p>
   </section>
 
+  <!-- ============ HISTORIAL ============ -->
   <section id="tab-historial" class="tab">
     <h2>Historial</h2>
     <div id="historial"></div>
   </section>
 
+  <!-- ============ MÁS ============ -->
   <section id="tab-mas" class="tab">
     <h2>Recordatorios</h2>
     <div id="lista-recordatorios"></div>
@@ -72,8 +112,21 @@
   </section>
 </main>
 
+<!-- Temporizador de descanso -->
+<div id="temporizador" hidden>
+  <div id="temp-cuenta">1:30</div>
+  <div class="temp-botones">
+    <button data-temp="60">60 s</button>
+    <button data-temp="90">90 s</button>
+    <button data-temp="120">2 min</button>
+    <button id="temp-cerrar" aria-label="Cerrar temporizador">✕</button>
+  </div>
+</div>
+<button id="btn-temporizador" aria-label="Temporizador de descanso">⏱️</button>
+
 <nav>
   <button data-tab="hoy" class="activo">🏋️<span>Hoy</span></button>
+  <button data-tab="casa">🏠<span>En casa</span></button>
   <button data-tab="progreso">📈<span>Progreso</span></button>
   <button data-tab="historial">🗂️<span>Historial</span></button>
   <button data-tab="mas">⚙️<span>Más</span></button>
