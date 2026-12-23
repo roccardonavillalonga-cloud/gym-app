@@ -1,0 +1,22 @@
+:root{--fondo:#0b0f0c;--tarjeta:#151c17;--borde:#26332a;--texto:#eef5ef;--suave:#9db3a3;--verde:#2fbf71;--verde-osc:#123d25;--rojo:#e05a4e}
+*{box-sizing:border-box}body{margin:0;background:var(--fondo);color:var(--texto);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding:16px 14px 96px;max-width:760px;margin-inline:auto}
+header{display:flex;justify-content:space-between;align-items:start;gap:12px}h1{margin:0;font-size:1.7rem}h2{margin:26px 0 12px;font-size:1.25rem}h3{margin:0 0 4px;font-size:1.1rem}
+#fecha{color:var(--suave);margin:4px 0}.pill{background:var(--verde-osc);color:#b9f4d2;border-radius:999px;padding:8px 12px;font-weight:700;white-space:nowrap}
+.tab{display:none}.tab.activa{display:block}.nota{color:var(--suave);line-height:1.45}.lista li{margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button,.primario,button,.boton-archivo{background:var(--tarjeta);color:var(--texto);border:1px solid var(--borde);border-radius:14px;padding:13px 16px;font-size:1rem;font-weight:650;cursor:pointer;text-align:center}
+.chips button.activo{background:var(--verde);color:#04150a;border-color:var(--verde)}.primario{background:var(--verde);color:#04150a;border-color:var(--verde)}.peligro{color:#ffb3ab}.grande{width:100%;padding:16px;font-size:1.08rem}
+.tarjeta,.ejercicio,.sesion{background:var(--tarjeta);border:1px solid var(--borde);border-radius:18px;padding:16px;margin:12px 0}
+.anterior{color:var(--suave);font-size:.95rem;margin:4px 0 12px}.anterior b{color:#b9f4d2}
+.serie{display:grid;grid-template-columns:38px 1fr 1fr 44px;gap:8px;align-items:center;margin:8px 0}.serie .num{font-weight:800;color:var(--suave);text-align:center}
+.serie label{font-size:.78rem;color:var(--suave);display:block}.serie input,select,#form-recordatorio input{width:100%;background:#0e140f;color:var(--texto);border:1px solid var(--borde);border-radius:12px;padding:14px 10px;font-size:1.25rem;font-weight:750;text-align:center}
+select,#form-recordatorio input{text-align:left;font-size:1rem}.quitar{padding:12px 0;color:#ffb3ab}.anadir{width:100%;margin-top:8px;color:#b9f4d2}
+.acciones{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:18px}.acciones.vertical{grid-template-columns:1fr}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(11,15,12,.96);border-top:1px solid var(--borde);display:grid;grid-template-columns:repeat(4,1fr);padding:8px max(8px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom))}
+nav button{border:0;background:transparent;color:var(--suave);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:1.25rem;padding:8px 2px}nav button span{font-size:.8rem}nav button.activo{color:var(--verde)}
+.recordatorio{display:flex;gap:10px;align-items:center;background:var(--verde-osc);border:1px solid #1f6b40;border-radius:14px;padding:13px 14px;margin:10px 0;font-weight:700}.recordatorio.hecho{opacity:.55;text-decoration:line-through}.recordatorio button{margin-left:auto;padding:9px 12px}
+#form-recordatorio{display:grid;grid-template-columns:1fr auto;gap:8px}.fila{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.semana{display:grid;grid-template-columns:86px 1fr 54px;gap:10px;align-items:center;margin:10px 0}.barra{height:18px;background:#0e140f;border:1px solid var(--borde);border-radius:999px;overflow:hidden}.barra i{display:block;height:100%;background:var(--verde)}
+canvas{width:100%;height:auto;background:var(--tarjeta);border:1px solid var(--borde);border-radius:18px}
+details summary{cursor:pointer;font-weight:750}.sesion ul{color:var(--suave);line-height:1.55}.vacio{color:var(--suave);background:var(--tarjeta);border:1px dashed var(--borde);border-radius:16px;padding:18px}
+#aviso{position:fixed;left:50%;bottom:92px;transform:translate(-50%,20px);background:#eafff1;color:#062b16;font-weight:800;border-radius:999px;padding:12px 18px;opacity:0;pointer-events:none;transition:.25s;z-index:5}#aviso.visible{opacity:1;transform:translate(-50%,0)}
+@media(max-width:420px){.serie{grid-template-columns:30px 1fr 1fr 40px}.serie input{font-size:1.15rem;padding:13px 4px}}
